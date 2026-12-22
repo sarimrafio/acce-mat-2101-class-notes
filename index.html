@@ -5244,6 +5244,53 @@ Academy</a></p>
 <script>
 (function () {
   var NOTE = 'Graph — scroll here to load it (needs internet for Desmos).';
+  /* The notes write graphs in plain text (sqrt(x), {0<=t<=1}); Desmos needs LaTeX
+     and the t-range passed separately. No regex look-behind, so older phones work too. */
+  function toLatex(src) {
+    var BS = '\\';
+    function walk(s) {
+      var out = '';
+      function match(i, o, c) { var d = 0; for (var j = i; j < s.length; j++) { if (s[j] === o) d++; else if (s[j] === c) { d--; if (!d) return j; } } return -1; }
+      for (var i = 0; i < s.length; i++) {
+        var prev = i ? s[i - 1] : '', j;
+        if (s.startsWith('sqrt(', i) && prev !== BS && (j = match(i + 4, '(', ')')) > 0) { out += BS + 'sqrt{' + walk(s.slice(i + 5, j)) + '}'; i = j; continue; }
+        if (s.startsWith('abs(', i) && prev !== BS && (j = match(i + 3, '(', ')')) > 0) { out += BS + 'left|' + walk(s.slice(i + 4, j)) + BS + 'right|'; i = j; continue; }
+        if (s[i] === '^' && s[i + 1] === '(' && (j = match(i + 1, '(', ')')) > 0) { out += '^{' + walk(s.slice(i + 2, j)) + '}'; i = j; continue; }
+        if (s[i] === '{' && ['^', '_', '}', BS].indexOf(prev) < 0 && (j = match(i, '{', '}')) > 0 && /[<>=]/.test(s.slice(i + 1, j))) {
+          out += BS + 'left' + BS + '{' + walk(s.slice(i + 1, j)) + BS + 'right' + BS + '}'; i = j; continue;
+        }
+        out += s[i];
+      }
+      return out;
+    }
+    return walk(src)
+      .replace(/(^|[^\\a-zA-Z])(arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|sec|csc|cot|ln|log|exp)/g, '$1' + BS + '$2 ')
+      .replace(/(^|[^\\a-zA-Z])(pi|theta)(?![a-zA-Z])/g, '$1' + BS + '$2 ')
+      .replace(/\*/g, BS + 'cdot ')
+      .replace(/\^(-\d*\.?\d+|\d*\.\d+|\d{2,})/g, '^{$1}')
+      .replace(/([a-z])(cos|sin)\(/g, function (m, a, f, at, str) {
+        return str.slice(0, at + 1).slice(-3) === 'arc' ? m : a + BS + f + ' (';
+      });
+  }
+  function prepExpr(src) {
+    var s = src, extra = {};
+    var m = s.match(/\{\s*([^{}<>=]+?)\s*<=?\s*(t|s|theta)\s*<=?\s*([^{}<>=]+?)\s*\}/);
+    if (m) {
+      var v = m[2], body = s.replace(m[0], '').trim();
+      var isParam = v !== 'theta' && /^\(/.test(body) && new RegExp('(^|[^a-zA-Z])' + v + '(?![a-zA-Z])').test(body.replace(/sqrt|sin|cos/g, ' '));
+      var isPolar = v === 'theta' && /^r\s*=/.test(body);
+      if (isParam || isPolar) {
+        s = body;
+        if (v === 's') s = s.replace(/(^|[^a-zA-Z\\])s(?![a-zA-Z])/g, '$1t');
+        extra[isParam ? 'parametricDomain' : 'polarDomain'] = { min: toLatex(m[1]), max: toLatex(m[3]) };
+      }
+    }
+    var out = Object.assign({ latex: toLatex(s) }, extra);
+    if (!out.parametricDomain && src.startsWith('(') && /(^|[^a-zA-Z])t(?![a-zA-Z])/.test(src.replace(/sqrt/g, ' '))) {
+      out.parametricDomain = /(sin|cos)\(/.test(src) ? { min: '0', max: '2\\pi' } : { min: '-10', max: '10' };
+    }
+    return out;
+  }
   function initGraph(el) {
     if (el.dataset.loaded) return;
     el.dataset.loaded = '1';
@@ -5264,7 +5311,7 @@ Academy</a></p>
       top: parseFloat(el.getAttribute('data-ymax'))
     });
     exprs.forEach(function (e, i) {
-      try { calc.setExpression({ id: 'e' + i, latex: e }); } catch (err) {}
+      try { calc.setExpression(Object.assign({ id: 'e' + i }, prepExpr(e))); } catch (err) {}
     });
     el.classList.add('loaded');
   }
@@ -5292,7 +5339,7 @@ Academy</a></p>
         zoomButtons: false, border: false
       });
       exprs.forEach(function (e, i) {
-        try { calc.setExpression({ id: 'e' + i, latex: e }); } catch (err) {}
+        try { calc.setExpression(Object.assign({ id: 'e' + i }, prepExpr(e))); } catch (err) {}
       });
       el.classList.add('loaded');
     });
