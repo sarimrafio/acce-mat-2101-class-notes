@@ -147,6 +147,16 @@
   @media (min-width: 1800px) {
     .solutions { grid-template-columns: 1fr 1fr 1fr; }
   }
+  /* ---- Study slides (PDF decks) ---- */
+  #slides { scroll-margin-top: 130px; }
+  @media (max-width: 640px) { #slides { scroll-margin-top: 210px; } }
+  .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px; margin: 16px 0; }
+  .deck { background: #fffdf6; border: 1px solid #ddd2b8; border-radius: 8px; padding: 12px; box-shadow: 0 1px 4px rgba(60, 50, 30, 0.08); }
+  .deck img { display: block; width: 100%; border-radius: 4px; }
+  .deck h3 { margin: 10px 0 4px; }
+  .deck p { margin: 4px 0; }
+  .deck a, .slidelink a { color: #1d4ed8; }
+  .deck .get a { display: inline-block; padding: 6px 12px 6px 0; }
   @media print { nav.contents { display: none; } .finder { display: none; } body { font-size: 14px; background: #fff; } section { break-inside: avoid-page; } .solutions { display: block; } }
 </style>
 
@@ -160,7 +170,7 @@
 <p class="note">How to use these notes: read the "in one line" first, then the explanation, then cover the page and answer the recall questions out loud. Only then do the practice problems.</p>
 </header>
 <nav class="contents"><strong>Jump to:</strong>
-<a href="drawing-guide.html"><b>Drawing guide</b></a><a href="#lec-0">0 Recap</a><a href="#lec-1">1</a><a href="#lec-2">2</a><a href="#lec-3">3</a><a href="#lec-4">4</a><a href="#lec-5">5</a><a href="#lec-6">6</a><a href="#lec-7">7</a><a href="#lec-8">8</a><a href="#lec-9">9</a><a href="#lec-10">10</a><a href="#lec-11-12">11–12</a><a href="#lec-13">13</a><a href="#lec-14">14</a><a href="#lec-15">15</a><a href="#lec-16">16</a><a href="#lec-17">17</a><a href="#lec-18">18</a><a href="#lec-19">19</a><a href="#lec-20">20</a><a href="#lec-21">21</a><a href="#lec-22">22</a>
+<a href="drawing-guide.html"><b>Drawing guide</b></a><a href="#slides"><b>Slides</b></a><a href="#lec-0">0 Recap</a><a href="#lec-1">1</a><a href="#lec-2">2</a><a href="#lec-3">3</a><a href="#lec-4">4</a><a href="#lec-5">5</a><a href="#lec-6">6</a><a href="#lec-7">7</a><a href="#lec-8">8</a><a href="#lec-9">9</a><a href="#lec-10">10</a><a href="#lec-11-12">11–12</a><a href="#lec-13">13</a><a href="#lec-14">14</a><a href="#lec-15">15</a><a href="#lec-16">16</a><a href="#lec-17">17</a><a href="#lec-18">18</a><a href="#lec-19">19</a><a href="#lec-20">20</a><a href="#lec-21">21</a><a href="#lec-22">22</a>
 </nav>
 <div class="finder" id="finder">
 <label for="finder-q">Find a solution:</label>
@@ -175,6 +185,27 @@
 <p><strong>Pass 2 (recall):</strong> close the notes and answer each lecture's recall questions from memory. Anything you cannot say out loud is what you revise next.</p>
 <p><strong>Pass 3 (do):</strong> work the practice problems listed in each lecture. The plan says these are for practice only — no guarantee they appear in exams — but they are the shapes the exam draws from.</p>
 </div>
+<section id="slides">
+<h2>Study slides — one problem per slide</h2>
+<p>Three PDF decks to revise from. The first two explain the handwritten MAT 2101 notes topic by topic; the third is extra practice.</p>
+<div class="decks">
+<div class="deck"><a href="slides/1-vector-valued-functions.pdf" target="_blank" rel="noopener"><img src="slides/1-vector-valued-functions.png" alt="Cover of Vector-valued functions slides" loading="lazy" width="693" height="390"></a>
+<h3>1. Vector-valued functions</h3>
+<p>Lectures 1–3 · 87 slides</p>
+<p>Curves, tangents, arc length, T-N-B and curvature, with practice questions, exam traps and a formula sheet.</p>
+<p class="get"><a href="slides/1-vector-valued-functions.pdf" target="_blank" rel="noopener">Open</a> <a href="slides/1-vector-valued-functions.pdf" download>Download</a></p></div>
+<div class="deck"><a href="slides/2-multivariable-calculus.pdf" target="_blank" rel="noopener"><img src="slides/2-multivariable-calculus.png" alt="Cover of Multivariable calculus slides" loading="lazy" width="693" height="390"></a>
+<h3>2. Multivariable calculus</h3>
+<p>Lectures 4–13 · 194 slides</p>
+<p>Limits, partial derivatives, chain rule, gradients, maxima and Lagrange, with practice questions, exam traps and a formula sheet.</p>
+<p class="get"><a href="slides/2-multivariable-calculus.pdf" target="_blank" rel="noopener">Open</a> <a href="slides/2-multivariable-calculus.pdf" download>Download</a></p></div>
+<div class="deck"><a href="slides/3-multiple-and-vector-integrals.pdf" target="_blank" rel="noopener"><img src="slides/3-multiple-and-vector-integrals.png" alt="Cover of Multiple and vector integrals slides" loading="lazy" width="693" height="390"></a>
+<h3>3. Multiple and vector integrals</h3>
+<p>Lectures 14–22 · 19 slides</p>
+<p>Fifteen harder questions from chapters 14 and 15, solved, with a one-page tools sheet.</p>
+<p class="get"><a href="slides/3-multiple-and-vector-integrals.pdf" target="_blank" rel="noopener">Open</a> <a href="slides/3-multiple-and-vector-integrals.pdf" download>Download</a></p></div>
+</div>
+</section>
 <section id="lec-0">
 <h2>Lecture 0 — Recap: 3-Space, Vectors, Planes and Quadric Surfaces (Anton 11.1–11.8)</h2>
 <p class="oneline">This lecture is the toolbox for the whole course: how to describe points, arrows, lines, flat surfaces and curved surfaces in three-dimensional space.</p>
@@ -263,6 +294,7 @@
 </section>
 <section id="lec-1">
 <h2>Lecture 1 — Vector-Valued Functions (Anton 12.1, pp. 841–847)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/1-vector-valued-functions.pdf#page=3" target="_blank" rel="noopener">Vector functions and curves (slide 3)</a></p>
 <p class="oneline">A vector-valued function is a journey: one number, t (think "time"), tells you where a moving point is at every moment, and the tip of its position arrow traces out a curve.</p>
 <div class="teacher">
 <p>So far a function has taken in one number and given back one number, like f(x) = x². Now we upgrade: a <strong>vector-valued function</strong> takes in one number, t, and gives back a whole arrow — a vector. We write it as r(t) = x(t)i + y(t)j + z(t)k. Don't let the notation scare you: it is just three ordinary functions glued together, one for each coordinate. At each moment t, the arrow r(t) points from the origin to where our traveller is. If you follow the tip of that arrow as t changes, the tip draws a <strong>curve</strong> in space. That curve is the graph of the function.</p>
@@ -559,6 +591,7 @@
 </section>
 <section id="lec-2">
 <h2>Lecture 2 — Calculus of Vector-Valued Functions; Arc Length (Anton 12.2–12.3, pp. 848–867)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/1-vector-valued-functions.pdf#page=18" target="_blank" rel="noopener">Limits, derivatives and tangents (slide 18)</a> · <a href="slides/1-vector-valued-functions.pdf#page=31" target="_blank" rel="noopener">Integrals and motion (slide 31)</a> · <a href="slides/1-vector-valued-functions.pdf#page=36" target="_blank" rel="noopener">Arc length (slide 36)</a></p>
 <p class="oneline">Everything you know about differentiating and integrating works on vector functions too — you just do it one component at a time — and the length of a curve is found by adding up the speeds along it.</p>
 <div class="teacher">
 <p>Here is the good news: you already know how to do calculus, and this lecture barely adds anything new. A vector-valued function is three ordinary functions wearing one coat, so its <strong>limit</strong>, its <strong>continuity</strong> and its <strong>derivative</strong> are all done <strong>component by component</strong>. The limit of r(t) is just the vector of the three component limits; r is continuous at t₀ exactly when each component is; and the derivative is r′(t) = x′(t)i + y′(t)j + z′(t)k. Integration works the same way — integrate each component, and remember the constant of integration is now a <strong>vector</strong> constant, not a single number. That is a classic lost mark, so write it as a vector, C = C₁i + C₂j + C₃k.</p>
@@ -733,6 +766,7 @@
 </section>
 <section id="lec-3">
 <h2>Lecture 3 — Unit Tangent, Normal, Binormal Vectors; Curvature (Anton 12.4–12.5, pp. 868–882)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/1-vector-valued-functions.pdf#page=48" target="_blank" rel="noopener">T, N and B (slide 48)</a> · <a href="slides/1-vector-valued-functions.pdf#page=60" target="_blank" rel="noopener">Curvature (slide 60)</a> · <a href="slides/1-vector-valued-functions.pdf#page=73" target="_blank" rel="noopener">Osculating, normal and rectifying planes (slide 73)</a></p>
 <p class="oneline">At every point of a curve there is a little three-arrow compass — forward, inward, and out — and curvature measures how sharply the road bends, like the tightness of a bend on a mountain road.</p>
 <div class="teacher">
 <p>Imagine you are driving along a winding road. At any moment you can ask three questions: which way am I heading, which way is the road bending, and which way is "up" out of the plane of the bend? This lecture builds exactly those three arrows, and together they are called the <strong>TNB frame</strong> (or Frenet frame) — a little moving compass that travels with you along the curve.</p>
@@ -881,6 +915,7 @@
 </section>
 <section id="lec-4">
 <h2>Lecture 4 — Functions of Two or More Variables (Anton §13.1)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/2-multivariable-calculus.pdf#page=3" target="_blank" rel="noopener">Functions of several variables (slide 3)</a></p>
 <p class="oneline">A function of two variables takes a pair of numbers (x, y) and gives back one height z, so its graph is a landscape you can walk on.</p>
 <div class="teacher">
 <p>Until now, every function you met took one number in and gave one number back — you put in x, you got out y, and the graph was a curve on a flat page. Now we take two numbers in. Think of a hillside: at every spot on the ground, which we name by its two coordinates (x, y), there is a height. That height is the value of the function, f(x, y). So instead of a curve, the graph is a whole surface — a landscape with hills, valleys and flat plains.</p>
@@ -1028,6 +1063,7 @@
 </section>
 <section id="lec-5">
 <h2>Lecture 5 — Limit Along a Curve, General Limit and Continuity (Anton §13.2)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/2-multivariable-calculus.pdf#page=25" target="_blank" rel="noopener">Limits and continuity (slide 25)</a></p>
 <p class="oneline">A limit in two variables only exists if you get the same answer no matter which road you take to the point — one road that disagrees is enough to kill it.</p>
 <div class="teacher">
 <p>In single-variable calculus, you could only approach a point from two sides: from the left and from the right. If both sides agreed, the limit existed. Now imagine you are standing on the hillside from Lecture 4, and you want to walk to one particular spot, say the origin (0, 0). How many ways can you get there? Infinitely many. You can come along the x-axis, along the y-axis, along a straight road y = mx, along a curving path y = x², or along any winding track you like. The limit of f(x, y) as (x, y) approaches (x₀, y₀) is the height you are heading towards — but it only exists if every single road leads you to the same height.</p>
@@ -1396,6 +1432,7 @@
 </section>
 <section id="lec-6">
 <h2>Lecture 6 — Partial Derivatives (Anton §13.3)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/2-multivariable-calculus.pdf#page=58" target="_blank" rel="noopener">Partial derivatives (slide 58)</a></p>
 <p class="oneline">A partial derivative is the slope of the landscape when you walk in exactly one direction — east, say — while staying at the same north.</p>
 <div class="teacher">
 <p>You already know what a derivative is: the slope of a curve, the rate at which something changes. The trouble with a landscape is that it slopes in many directions at once — it can go steeply up to the east and gently down to the north, both at the same spot. A partial derivative is the simple, clever trick that untangles this: freeze one direction and let the other one move.</p>
@@ -1684,6 +1721,7 @@
 </section>
 <section id="lec-7">
 <h2>Lecture 7 — Differentiability, Taylor Series, Local Linear Approximation (Anton §13.4)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/2-multivariable-calculus.pdf#page=85" target="_blank" rel="noopener">Differentiability and approximation (slide 85)</a></p>
 <p class="oneline">Close to a point, a smooth surface looks almost flat — so we can replace it by its tangent plane, and the error of that replacement is tiny compared with how far we moved.</p>
 <div class="teacher">
 <p>Think of zooming in on a smooth hill on a map. From far away the hill is curved and complicated, but if you zoom in close enough on one small patch of ground, the patch looks flat. That is the whole idea of this lecture: near any point, a nice surface can be replaced by a flat plane — its tangent plane — and the replacement is very good, provided you do not wander too far.</p>
@@ -1914,6 +1952,7 @@
 </section>
 <section id="lec-8">
 <h2>Lecture 8 — The Chain Rule &amp; Euler's Theorem for Homogeneous Functions (Anton §13.5)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/2-multivariable-calculus.pdf#page=105" target="_blank" rel="noopener">Chain rule (slide 105)</a></p>
 <p class="oneline">When one quantity depends on others, and those depend on something else again, 
 the chain rule tells you how a small change at the far end ripples all the way through to the 
 answer.</p>
@@ -2316,6 +2355,7 @@ Diagrams: Example 1</a></p>
 <section id="lec-9">
 <h2>Lecture 9 — Directional Derivatives, Gradients, Tangent Planes &amp; Normal Vectors (Anton 
 §13.6–13.7)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/2-multivariable-calculus.pdf#page=133" target="_blank" rel="noopener">Gradient and tangent planes (slide 133)</a></p>
 <p class="oneline">The gradient is a little arrow that points straight uphill on a surface, and it 
 tells you how fast the surface rises in any direction you choose to walk.</p>
 <div class="teacher">
@@ -2661,6 +2701,7 @@ Tangent Plane? (MathCraft8)</a></p>
 </section>
 <section id="lec-10">
 <h2>Lecture 10 — Maxima and Minima of Functions of Two Variables (Anton §13.8)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/2-multivariable-calculus.pdf#page=154" target="_blank" rel="noopener">Maxima and minima (slide 154)</a></p>
 <p class="oneline">To find the highest and lowest points of a surface, first find where it is flat, 
 then use a simple test to tell a peak from a valley from a mountain pass.</p>
 <div class="teacher">
@@ -3116,6 +3157,7 @@ https://youtu.b<span class="frac"><span class="num">e</span><span class="den">7<
 </section>
 <section id="lec-13">
 <h2>Lecture 13 — Lagrange Multipliers (Anton §13.8–13.9)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/2-multivariable-calculus.pdf#page=176" target="_blank" rel="noopener">Lagrange multipliers (slide 176)</a></p>
 <p class="oneline">When you must maximise something but are only allowed to walk along a fixed 
 path, the best point is where your contour map just touches that path — and at that touching 
 point, the two gradients line up.</p>
@@ -3416,6 +3458,7 @@ Academy</a></p>
 </section>
 <section id="lec-14">
 <h2>Lecture 14 — Double Integrals in Cartesian Coordinates (Anton §14.1–14.2)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/3-multiple-and-vector-integrals.pdf#page=4" target="_blank" rel="noopener">Hard double integrals (slide 4)</a></p>
 <p class="oneline">A double integral adds up the volume under a surface over a flat region, one thin column at a time.</p>
 <div class="teacher">
 <p>Imagine you have a flat piece of land — call it the region R — and above it sits a bumpy surface, like a hill, whose height at each point is f(x, y). The double integral ∬<sub>R</sub> f(x, y) dA is simply the volume of the solid trapped between the land and the hill. That is the whole idea; everything else in this lecture is just a clever way of computing that volume.</p>
@@ -3877,6 +3920,7 @@ Academy</a></p>
 </section>
 <section id="lec-15">
 <h2>Lecture 15 — Double Integrals in Polar Coordinates (Anton §14.3)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/3-multiple-and-vector-integrals.pdf#page=9" target="_blank" rel="noopener">Hard polar integrals (slide 9)</a></p>
 <p class="oneline">When the region is round, describe each point by how far out it is and which direction it points, and remember that a wedge of paper gets wider the further out you go.</p>
 <div class="teacher">
 <p>In the last lecture we chopped regions into little rectangles. That works beautifully for squares and triangles — but what if the region is a circle, a cardioid (a heart-shaped curve), or a rose with petals? Chopping a circle into rectangles is like trying to tile a round table with square tiles: you can do it, but the edges are a mess. Polar coordinates are the right tool for round things.</p>
@@ -4162,6 +4206,7 @@ Academy</a></p>
 </section>
 <section id="lec-16">
 <h2>Lecture 16 — Triple Integrals in Cartesian Coordinates (Anton §14.5)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/3-multiple-and-vector-integrals.pdf#page=11" target="_blank" rel="noopener">Hard triple integrals (slide 11)</a></p>
 <p class="oneline">A triple integral adds up the contents of a solid, one tiny box at a time — and setting it up is just a matter of describing the solid correctly.</p>
 <div class="teacher">
 <p>Last lecture we added up columns over a flat region to get a volume. Now we go one dimension further: we have a solid — a real three-dimensional lump, like a wedge of cheese or a tetrahedron — and we want to add up something spread through it. If the "something" is just the number 1, the triple integral gives the volume of the solid. If it is a density (mass per unit volume), the integral gives the total mass. If it is anything else, it gives the total amount of that thing. The symbol is ∭<sub>G</sub> f(x, y, z) dV, where dV is a tiny box of volume, and G is the solid.</p>
@@ -4354,6 +4399,7 @@ Academy</a></p>
 </section>
 <section id="lec-17">
 <h2>Lecture 17 — Change of Variables in Multiple Integrals (Anton §14.7)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/3-multiple-and-vector-integrals.pdf#page=14" target="_blank" rel="noopener">Ellipsoids by change of variables (slide 14)</a></p>
 <p class="oneline">When a region or an integrand is ugly in x and y, rename the coordinates so the region becomes a rectangle and the integrand becomes simple — and multiply by the Jacobian, which measures how much the renaming stretches area.</p>
 <div class="teacher">
 <p>Remember u-substitution from first-year calculus? You had an ugly integral in x, you set u equal to something inside it, and suddenly the integral became easy — but you had to remember the little correction factor, dx = g′(u) du. This lecture is the same idea, grown up into two and three dimensions. We rename the coordinates, the integral becomes easy, and the correction factor is called the <b>Jacobian</b>.</p>
@@ -4600,6 +4646,7 @@ Academy</a></p>
 </section>
 <section id="lec-18">
 <h2>Lecture 18 — Triple Integrals in Cylindrical and Spherical Coordinates (Anton §14.6)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/3-multiple-and-vector-integrals.pdf#page=13" target="_blank" rel="noopener">One integral, three coordinate systems (slide 13)</a></p>
 <p class="oneline">Cylindrical coordinates are polar coordinates with height added; spherical coordinates aim at a point with a distance and two angles — pick whichever system matches the shape of your solid.</p>
 <div class="teacher">
 <p>You already know polar coordinates from Lecture 15: a point in the plane is (r, θ) — how far out, and in which direction. Cylindrical coordinates are the laziest possible extension of that idea into three dimensions: keep r and θ exactly as they are, and just add z, the height, unchanged. So x = r cos θ, y = r sin θ, z = z. That is it. Nothing about the height changes, and the volume element is dV = r dz dr dθ — the same extra r from polar coordinates, because the horizontal slice is still a polar wedge.</p>
@@ -4958,6 +5005,7 @@ Academy</a></p>
 </section>
 <section id="lec-20">
 <h2>Lecture 20 — Green's Theorem (Anton §15.4)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/3-multiple-and-vector-integrals.pdf#page=17" target="_blank" rel="noopener">Green's theorem (slide 17)</a></p>
 <p class="oneline">Instead of walking all the way round the fence of a field and adding up the wind's push at every step, Green's Theorem lets you count the total spin inside the field — one double integral over the region instead of a long line integral round its edge.</p>
 <div class="teacher">
 <p>Last lecture you learned to walk along a curve and add up the push of a vector field — the line integral ∮<sub>C</sub> P dx + Q dy round a closed curve C. Now imagine that curve is the fence round a field, and the walk is long and awkward. Green's Theorem gives you a shortcut: instead of walking the fence, you can stand inside the field and add up the tiny bits of <em>spin</em> at every point inside it. The total spin inside equals the total circulation round the fence. That is the whole theorem in one picture.</p>
@@ -5033,6 +5081,7 @@ Academy</a></p>
 </section>
 <section id="lec-21">
 <h2>Lecture 21 — Surface Area, Surface Integrals &amp; Flux (Anton §14.4, §15.5–15.6)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/3-multiple-and-vector-integrals.pdf#page=18" target="_blank" rel="noopener">Flux through a dome (slide 18)</a></p>
 <p class="oneline">A line integral adds things up along a curve; this lecture does the same thing on a surface — its area, the total of some quantity spread over it, and the amount of fluid flowing through it.</p>
 <div class="teacher">
 <p>Everything in this lecture is a lift from one dimension to two. In Lecture 19 you added things up along a curve. Now the curve becomes a surface — a curved sheet in space, like a bowl, a sphere, or a bent piece of tin — and you add things up over the whole sheet. There are three questions you can ask about a surface, and this lecture answers all three: how big is it (surface area), how much of something is spread over it (surface integral), and how much fluid flows through it (flux).</p>
@@ -5136,6 +5185,7 @@ Academy</a></p>
 </section>
 <section id="lec-22">
 <h2>Lecture 22 — Gauss' Divergence Theorem (Anton §15.7)</h2>
+<p class="slidelink"><strong>Slides:</strong> <a href="slides/3-multiple-and-vector-integrals.pdf#page=19" target="_blank" rel="noopener">Divergence theorem (slide 19)</a></p>
 <p class="oneline">To find how much fluid leaves a closed box, you do not need to measure the flow through every wall — just add up the divergence inside the box, because the Divergence Theorem says the flux out equals the triple integral of the divergence within.</p>
 <div class="teacher">
 <p>This lecture is the capstone of the whole vector-calculus arc, and it is a shortcut of the same kind as Green's Theorem — only now in three dimensions. Green's Theorem traded a line integral round a fence for a double integral over the field inside. The Divergence Theorem trades a surface integral over the walls of a closed box for a triple integral over the solid inside the box. If you understood Green's Theorem, you already understand the shape of this one.</p>
