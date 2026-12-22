@@ -22,11 +22,12 @@ Anton's *Calculus*, 10th edition, and the course lecture plan (Lectures 0–22).
   you tap "View in 3D".
 - **Visual companions** — links to CalcPlot3D, GeoGebra 3D, Desmos 3D, Falstad's
   3D vector-field simulation, NablaVis, and interactive calculus books.
+- **Study slides** — three PDF decks in `slides/`, linked from the menu.
 
 ## How to use it
 
-Open `index.html` in a browser — it is a single self-contained file. The
-textbook figures are embedded in it; the Desmos graphs need an internet
+Open `index.html` in a browser — the page is one file, with the
+slide PDFs beside it in `slides/`. The textbook figures are embedded in it; the Desmos graphs need an internet
 connection.
 
 ## Hosting it
