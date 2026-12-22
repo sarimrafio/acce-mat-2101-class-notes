@@ -29,13 +29,7 @@
   header.hero h1 { font-size: clamp(28px, 2vw + 19px, 46px); line-height: 1.25; margin: 0 0 6px; color: #1f3a5f; }
   header.hero p.sub { font-size: clamp(17px, 0.4vw + 15px, 20px); color: #3d4c5c; margin: 4px 0; }
   header.hero p.note { color: #1f3a5f; font-size: clamp(16px, 0.3vw + 15px, 18px); }
-  /* Sticky jump-nav: one scrollable row on every screen, never a tall wrapped block. */
-  nav.contents { position: sticky; top: 0; background: #f7f1e3; border-bottom: 1px solid #d8cdb4; padding: 8px 0; z-index: 5; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  nav.contents::-webkit-scrollbar { display: none; }
-  nav.contents strong { color: #1f3a5f; flex: 0 0 auto; margin-right: 6px; }
-  nav.contents a { color: #1d4ed8; text-decoration: none; margin-right: 2px; font-size: 16px; white-space: nowrap; flex: 0 0 auto; padding: 6px 8px; border-radius: 6px; }
-  nav.contents a:hover { text-decoration: underline; background: #eef3fb; }
-  section { padding: 34px 0 10px clamp(16px, 2vw, 28px); border-bottom: 1px dashed #c9b98f; border-left: 2px solid rgba(185, 28, 28, 0.35); scroll-margin-top: 130px; }
+  section { padding: 34px 0 10px clamp(16px, 2vw, 28px); border-bottom: 1px dashed #c9b98f; border-left: 2px solid rgba(185, 28, 28, 0.35); }
   h2 { font-size: clamp(23px, 1.2vw + 19px, 33px); line-height: 1.3; color: #1f3a5f; margin: 0 0 10px; }
   h2 .lecno { color: #b91c1c; }
   h3 { font-size: clamp(18px, 0.5vw + 16px, 21px); color: #1f3a5f; margin: 22px 0 6px; }
@@ -48,10 +42,10 @@
   .bookfig img { max-width: min(560px, 100%); width: 100%; height: auto; background: #fff; border: 1px solid #ddd2b8; border-radius: 6px; padding: 10px; box-shadow: 0 2px 8px rgba(60, 50, 30, 0.16); transform: rotate(-0.3deg); }
   .bookfig figcaption { font-size: 15px; color: #3d4c5c; margin: 8px 0 0; text-align: left; }
   .bookfig .figsrc { color: #6b7280; font-size: 14px; }
-  .solutions { padding: 10px 0 30px clamp(16px, 2vw, 28px); scroll-margin-top: 130px; }
+  .solutions { padding: 10px 0 30px clamp(16px, 2vw, 28px); }
   .solutions h2 { font-size: clamp(23px, 1.2vw + 19px, 31px); }
   .solutions h2 .lecno { color: #b91c1c; }
-  .prob { border: 1px solid #ddd2b8; border-radius: 6px; padding: 12px 16px; margin: 12px 0; background: #fffdf6; box-shadow: 0 1px 4px rgba(60, 50, 30, 0.08); min-width: 0; scroll-margin-top: 130px; }
+  .prob { border: 1px solid #ddd2b8; border-radius: 6px; padding: 12px 16px; margin: 12px 0; background: #fffdf6; box-shadow: 0 1px 4px rgba(60, 50, 30, 0.08); min-width: 0; }
   .prob h4 { margin: 0 0 6px; font-size: 18px; color: #1f3a5f; }
   .prob .stmt { margin: 6px 0; }
   .prob .sol p { margin: 6px 0; }
@@ -59,13 +53,12 @@
   .solutions > p.solnote { font-size: 16px; margin: 0; }
   .prob .ans { font-weight: bold; color: #1d4ed8; margin: 8px 0 0; }
   .prob.flash { outline: 3px solid #1d4ed8; outline-offset: 2px; background: #e8eefc; }
-  /* ---- Solution finder: sticky bar under the nav ---- */
-  .finder { position: sticky; top: 54px; z-index: 6; background: #fffdf6; border: 1.5px solid #1f3a5f; border-radius: 8px; padding: 10px 12px; margin: 14px 0 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  /* ---- Problem search ---- */
+  .finder { background: #fffdf6; border: 1.5px solid #1f3a5f; border-radius: 8px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .finder label { font-weight: bold; color: #1f3a5f; white-space: nowrap; }
   .finder-box { position: relative; flex: 1 1 280px; min-width: 200px; }
   .finder input[type="text"] { width: 100%; font-family: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive; font-size: 17px; padding: 10px 12px; border: 1px solid #c9b98f; border-radius: 6px; background: #fffdf6; color: #22303e; }
   .finder input[type="text"]:focus { outline: 2px solid #1d4ed8; border-color: #1d4ed8; }
-  .finder select { font-family: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive; font-size: 17px; padding: 10px 8px; border: 1px solid #c9b98f; border-radius: 6px; background: #fffdf6; color: #22303e; max-width: 100%; }
   .finder-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fffdf6; border: 1px solid #1f3a5f; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); max-height: 340px; overflow-y: auto; z-index: 7; }
   .finder-results button { display: block; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid #f3f4f6; padding: 10px 12px; font-family: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive; font-size: 16px; color: #22303e; cursor: pointer; }
   .finder-results button:last-child { border-bottom: none; }
@@ -80,7 +73,7 @@
   .dgraph3d.loaded { display: block; padding: 0; }
   .dgraph3d button { font-family: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive; font-size: 17px; color: #fff; background: #1f3a5f; border: none; border-radius: 6px; padding: 12px 22px; min-height: 44px; cursor: pointer; }
   .dgraph3d button:hover { background: #16304d; }
-  #resources { padding: 34px 0 10px clamp(16px, 2vw, 28px); border-bottom: 1px dashed #c9b98f; border-left: 2px solid rgba(185, 28, 28, 0.35); scroll-margin-top: 130px; }
+  #resources { padding: 34px 0 10px clamp(16px, 2vw, 28px); border-bottom: 1px dashed #c9b98f; border-left: 2px solid rgba(185, 28, 28, 0.35); }
   #resources a { color: #1d4ed8; }
   .solnote { background: #eef3fb; border: 1px solid #1f3a5f; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
   .formula { background: #fffdf6; border: 1px solid #c9b98f; border-left: 3px solid #b91c1c; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 18px; overflow-x: auto; }
@@ -116,8 +109,7 @@
     .dgraph { height: 260px; }
     .dgraph3d { height: 300px; }
     .bookfig img, .diagram svg { padding: 6px; }
-    nav.contents a { font-size: 15px; padding: 8px 7px; }
-    ul, ol { padding-left: 20px; }
+      ul, ol { padding-left: 20px; }
   }
   /* ---- Tablets portrait: 768, 800, 810, 820px wide ---- */
   @media (min-width: 641px) and (max-width: 1023px) {
@@ -127,11 +119,8 @@
     .bookfig img { max-width: 620px; }
     .diagram svg { max-width: 600px; }
   }
-  /* ---- Laptops: 1024px and up (1280, 1366) — solution cards in two columns ---- */
+  /* ---- Laptops: 1024px and up (1280, 1366) ---- */
   @media (min-width: 1024px) {
-    .solutions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; align-items: start; }
-    .solutions > h2, .solutions > h3, .solutions > .solnote { grid-column: 1 / -1; }
-    .solutions .prob { margin: 0; }
     .bookfig img { max-width: 680px; }
     .diagram svg { max-width: 620px; }
     #resources ul { columns: 2; column-gap: 36px; }
@@ -145,13 +134,7 @@
     .dgraph { height: 340px; }
     .dgraph3d { height: 380px; }
   }
-  /* ---- Very wide: 1800px and up (1920 and wider) — three solution columns ---- */
-  @media (min-width: 1800px) {
-    .solutions { grid-template-columns: 1fr 1fr 1fr; }
-  }
   /* ---- Study slides (PDF decks) ---- */
-  #slides { scroll-margin-top: 130px; }
-  @media (max-width: 640px) { #slides { scroll-margin-top: 210px; } }
   .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px; margin: 16px 0; }
   .deck { background: #fffdf6; border: 1px solid #ddd2b8; border-radius: 8px; padding: 12px; box-shadow: 0 1px 4px rgba(60, 50, 30, 0.08); }
   .deck img { display: block; width: 100%; border-radius: 4px; }
@@ -159,30 +142,187 @@
   .deck p { margin: 4px 0; }
   .deck a { color: #1d4ed8; }
   .deck .get a { display: inline-block; padding: 6px 12px 6px 0; }
-  @media print { nav.contents { display: none; } .finder { display: none; } body { font-size: 14px; background: #fff; } section { break-inside: avoid-page; } .solutions { display: block; } }
+  @media print { .finder { display: none; } body { font-size: 14px; background: #fff; } section { break-inside: avoid-page; } }
 </style>
+<style id="route"></style>
+<style>
+  /* ==== One lecture at a time ====
+     The home view is the contents page; a lecture view shows one lecture and its practice problems.
+     Without JavaScript none of this applies and the whole book is shown on one page. */
+  :root { --bar: 0px; }
+  .js.lecture { --bar: 57px; }
+  html:not(.js) .js-only { display: none; }
+  .js section[id^="lec-"], .js section[id^="sol-"], .js:not(.lecture) .lecture-only, .js.lecture .home-only { display: none; }
+  section, .solutions, .prob, #slides, #resources { scroll-margin-top: calc(var(--bar) + 12px); }
+  section h2:focus { outline: none; }
+  a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+  /* ---- Contents: a notebook index, lecture numbers in the margin ---- */
+  .contents { margin: 26px 0 0; scroll-margin-top: 12px; }
+  .contents-also { margin: 0 0 14px; }
+  .contents-also a { color: #1d4ed8; display: inline-block; padding: 6px 0; margin-right: 18px; }
+  .sheets { border: 1px solid #cdbf9c; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 10px rgba(60, 50, 30, 0.12); }
+  .sheet { --m: 54px; padding: 0 0 32px; background-color: #fffdf6; background-image:
+      linear-gradient(to right, transparent calc(var(--m) - 2px), rgba(185, 28, 28, 0.45) calc(var(--m) - 2px) var(--m), transparent var(--m)),
+      repeating-linear-gradient(to bottom, transparent 0 31px, rgba(70, 110, 160, 0.2) 31px 32px);
+    background-position: 0 0, 0 -6px; }
+  .sheet h3 { margin: 0; padding: 32px 12px 0 calc(var(--m) + 12px); font-size: 20px; line-height: 32px; color: #1f3a5f; text-decoration: underline wavy rgba(31, 58, 95, 0.55) 1px; text-underline-offset: 5px; }
+  .sheet ul { list-style: none; margin: 0; padding: 0; }
+  .sheet li { margin: 0; }
+  .row { display: grid; grid-template-columns: var(--m) minmax(0, 1fr); line-height: 32px; color: #22303e; text-decoration: none; }
+  .row .no { grid-row: 1 / 3; text-align: center; color: #b91c1c; font-size: 21px; }
+  .row .no.wide { font-size: 17px; }
+  .row .ti { padding: 0 12px; color: #1f3a5f; font-size: 19px; }
+  .row .me { grid-column: 2; padding: 0 12px; color: #55636f; font-size: 16px; }
+  .row:focus-visible, .row.here { background: rgba(250, 224, 110, 0.38); }
+  @media (hover: hover) {
+    .row:hover { background: rgba(250, 224, 110, 0.38); }
+    .row:hover .ti { text-decoration: underline; }
+  }
+  .row:focus-visible { outline-offset: -3px; }
+  @media (min-width: 900px) {
+    .sheets { display: grid; grid-template-columns: 1fr 1fr; }
+    .sheet { --m: 66px; }
+    .sheet + .sheet { border-left: 1px solid #cdbf9c; box-shadow: inset 12px 0 14px -12px rgba(60, 50, 30, 0.35); }
+    .row .ti { font-size: 20px; }
+  }
+
+  /* ---- Top bar: one row, 56px, on every screen ---- */
+  .bar { margin: 18px 0 0; }
+  .js.lecture .bar { position: sticky; top: 0; z-index: 6; margin: 0; background: #f7f1e3; border-bottom: 1px solid #d8cdb4; height: 57px; display: flex; align-items: center; gap: 8px; }
+  .bar-home { color: #1d4ed8; padding: 10px 6px 10px 0; line-height: 24px; white-space: nowrap; }
+  .bar select, .bar-search { font-family: inherit; font-size: 17px; height: 44px; border: 1px solid #c9b98f; border-radius: 6px; background-color: #fffdf6; color: #1f3a5f; }
+  .bar select { flex: 1 1 0; min-width: 0; padding: 0 8px; text-overflow: ellipsis; }
+  .bar-search { flex: 0 0 44px; width: 44px; padding: 0; display: grid; place-items: center; cursor: pointer; }
+  .bar-search[aria-expanded="true"] { background-color: #e8eefc; border-color: #1f3a5f; }
+  .finder { position: static; margin: 0; flex-wrap: nowrap; }
+  .finder-box { flex: 1 1 auto; min-width: 0; }
+  @media (min-width: 900px) {
+    .bar-search { display: none; }
+    .js.lecture .finder { flex: 0 1 460px; padding: 0; border: 0; background: none; }
+    .js.lecture .finder input[type="text"] { height: 44px; padding: 0 12px; }
+  }
+  @media (max-width: 899px) {
+    .js.lecture .finder { position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); }
+    .js.lecture .bar:not(.searching) .finder { display: none; }
+  }
+
+  /* ---- Practice problems: question first, help when asked ---- */
+  .solutions { display: block; scroll-margin-top: var(--bar); }
+  .prac-link { margin: 0 0 6px; }
+  .prac-link a { color: #1d4ed8; }
+  .prac-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 14px; }
+  .prac-head p { margin: 0; }
+  .solutions .prob { margin: 0 0 14px; }
+  .js .prob:not(.ready) > :is(.idea, .sol, .dgraph, .dgraph3d, .ans) { display: none; }
+  .tries { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+  .tries button, .prac-head button { font-family: inherit; font-size: 17px; line-height: 24px; min-height: 44px; padding: 8px 14px; border: 1.5px solid #1f3a5f; border-radius: 6px; background: #fffdf6; color: #1f3a5f; cursor: pointer; }
+  .tries button:hover, .prac-head button:hover { background: #eef3fb; }
+  .tries .t-steps { background: #1f3a5f; color: #fff; }
+  .tries .t-steps:hover { background: #16304d; }
+  .tries button[aria-expanded="true"] { background: #e8eefc; color: #1f3a5f; }
+  .prob .idea, .prob .ans { margin: 12px 0 0; }
+  .steps { margin-top: 12px; padding-top: 6px; border-top: 1px dashed #c9b98f; }
+  .steps .graphs { min-width: 0; }
+  @media (min-width: 1024px) {
+    .steps:not([hidden]):not(.two), .steps.two .graphs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
+    .steps.two .dgraph, .steps.two .dgraph3d { height: 320px; }
+    .steps.two .sol { max-width: 95ch; }
+    .prob .stmt { max-width: 95ch; }
+  }
+
+  /* ---- Previous and next lecture ---- */
+  .pager { display: flex; justify-content: space-between; gap: 14px; margin: 26px 0 0; }
+  .pager a { flex: 0 1 48%; padding: 10px 14px; border: 1px solid #c9b98f; border-radius: 6px; background: #fffdf6; color: #1f3a5f; text-decoration: none; line-height: 26px; }
+  .pager a:last-child { margin-left: auto; text-align: right; }
+  .pager a:hover { background: #fbf0bd; }
+  .pager span { display: block; color: #55636f; font-size: 15px; }
+
+  @media print {
+    .bar, .pager, .tries, .prac-link, .prac-head, .dgraph:not(.loaded), .dgraph3d:not(.loaded) { display: none !important; }
+    .prob .idea[hidden], .prob .ans[hidden] { display: block !important; }
+    .steps, .steps[hidden] { display: block !important; }
+    .prob { break-inside: avoid; }
+  }
+</style>
+<script>
+/* Pick the view before the page is drawn, so a lecture link never flashes the contents page. */
+(function () {
+  var m = /^#(?:lec|sol|prob)-(11-12|\d+)/.exec(location.hash);
+  document.documentElement.className = 'js' + (m ? ' lecture' : '');
+  if (m) document.getElementById('route').textContent = '#lec-' + m[1] + ', #sol-' + m[1] + ' { display: block; }';
+})();
+</script>
 
 </head>
 <body>
 <div class="wrap">
-<header class="hero">
+<header class="hero home-only">
 <h1>ACCE MAT 2101 — Class Notes</h1>
 <p class="sub">Multivariable &amp; Vector Calculus · University of Dhaka · Anton, 10th edition</p>
-<p class="sub">Lectures 0–22, in plan order — handwritten notebook-style notes for a student who has never seen the topic, with the real figures from the textbooks, and a complete solution book: every problem in the lecture plan solved step by step, each with its own Desmos graph — 2D where the picture is flat, and a rotatable 3D view where the object lives in space — so you can practise from this one file alone.</p>
-<p class="note">How to use these notes: read the "in one line" first, then the explanation, then cover the page and answer the recall questions out loud. Only then do the practice problems.</p>
+<p class="sub">Every lecture explained from the start, and every problem in the lecture plan solved step by step.</p>
 </header>
-<nav class="contents"><strong>Jump to:</strong>
-<a href="drawing-guide.html"><b>Drawing guide</b></a><a href="#slides"><b>Slides (PDF)</b></a><a href="#lec-0">0 Recap</a><a href="#lec-1">1</a><a href="#lec-2">2</a><a href="#lec-3">3</a><a href="#lec-4">4</a><a href="#lec-5">5</a><a href="#lec-6">6</a><a href="#lec-7">7</a><a href="#lec-8">8</a><a href="#lec-9">9</a><a href="#lec-10">10</a><a href="#lec-11-12">11–12</a><a href="#lec-13">13</a><a href="#lec-14">14</a><a href="#lec-15">15</a><a href="#lec-16">16</a><a href="#lec-17">17</a><a href="#lec-18">18</a><a href="#lec-19">19</a><a href="#lec-20">20</a><a href="#lec-21">21</a><a href="#lec-22">22</a>
-</nav>
+<div class="bar js-only" id="bar">
+<a class="bar-home lecture-only" href="#contents">Contents</a>
+<select id="bar-lec" class="lecture-only" aria-label="Go to a lecture"></select>
+<button type="button" class="bar-search lecture-only" id="bar-search" aria-label="Find a problem" aria-expanded="false" aria-controls="finder"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6"/><path d="M14 14l5 5"/></svg></button>
 <div class="finder" id="finder">
-<label for="finder-q">Find a solution:</label>
 <div class="finder-box">
-<input id="finder-q" type="text" placeholder="Type a problem, e.g. 14.2-3, 13.5 10, or MC 2" autocomplete="off" spellcheck="false" aria-label="Search solutions by problem number">
+<input id="finder-q" type="text" placeholder="Find a problem, e.g. 14.2-3 or MC 2" autocomplete="off" spellcheck="false" aria-label="Find a problem by its number">
 <div class="finder-results" id="finder-results" role="listbox" hidden></div>
 </div>
-<select id="finder-lec" aria-label="Jump to a lecture's solutions"></select>
 </div>
-<div class="howto"><h3>Before the exam — a 3-pass plan</h3>
+</div>
+<nav class="contents home-only" id="contents" aria-label="Lectures">
+<h2>Contents</h2>
+<p class="contents-also"><a href="#slides">Study slides (PDF)</a><a href="drawing-guide.html">Drawing guide</a><a href="#resources">3D tools and books</a></p>
+<div class="sheets">
+<div class="sheet">
+<h3>Vectors and curves</h3>
+<ul>
+<li><a class="row" href="#lec-0"><span class="no">0</span><span class="ti">Recap: 3-space, vectors, planes and quadric surfaces</span><span class="me">Anton 11.1–11.8, 10 problems</span></a></li>
+<li><a class="row" href="#lec-1"><span class="no">1</span><span class="ti">Vector-valued functions</span><span class="me">Anton 12.1, 37 problems</span></a></li>
+<li><a class="row" href="#lec-2"><span class="no">2</span><span class="ti">Calculus of vector-valued functions, arc length</span><span class="me">Anton 12.2–12.3, 21 problems</span></a></li>
+<li><a class="row" href="#lec-3"><span class="no">3</span><span class="ti">Unit tangent, normal and binormal vectors, curvature</span><span class="me">Anton 12.4–12.5, 14 problems</span></a></li>
+</ul>
+<h3>Functions of several variables</h3>
+<ul>
+<li><a class="row" href="#lec-4"><span class="no">4</span><span class="ti">Functions of two or more variables</span><span class="me">Anton 13.1, 30 problems</span></a></li>
+<li><a class="row" href="#lec-5"><span class="no">5</span><span class="ti">Limits and continuity</span><span class="me">Anton 13.2, 51 problems</span></a></li>
+<li><a class="row" href="#lec-6"><span class="no">6</span><span class="ti">Partial derivatives</span><span class="me">Anton 13.3, 29 problems</span></a></li>
+<li><a class="row" href="#lec-7"><span class="no">7</span><span class="ti">Differentiability and local linear approximation</span><span class="me">Anton 13.4, 20 problems</span></a></li>
+<li><a class="row" href="#lec-8"><span class="no">8</span><span class="ti">The chain rule and Euler’s theorem</span><span class="me">Anton 13.5, 35 problems</span></a></li>
+<li><a class="row" href="#lec-9"><span class="no">9</span><span class="ti">Directional derivatives, gradients and tangent planes</span><span class="me">Anton 13.6–13.7, 29 problems</span></a></li>
+</ul>
+</div>
+<div class="sheet">
+<h3>Maxima, minima and constraints</h3>
+<ul>
+<li><a class="row" href="#lec-10"><span class="no">10</span><span class="ti">Maxima and minima of two variables</span><span class="me">Anton 13.8, 37 problems</span></a></li>
+<li><a class="row" href="#lec-11-12"><span class="no wide">11–12</span><span class="ti">Problem-solving sessions</span><span class="me">Revision, no new topic</span></a></li>
+<li><a class="row" href="#lec-13"><span class="no">13</span><span class="ti">Lagrange multipliers</span><span class="me">Anton 13.9, 26 problems</span></a></li>
+</ul>
+<h3>Multiple integrals</h3>
+<ul>
+<li><a class="row" href="#lec-14"><span class="no">14</span><span class="ti">Double integrals in Cartesian coordinates</span><span class="me">Anton 14.1–14.2, 48 problems</span></a></li>
+<li><a class="row" href="#lec-15"><span class="no">15</span><span class="ti">Double integrals in polar coordinates</span><span class="me">Anton 14.3, 25 problems</span></a></li>
+<li><a class="row" href="#lec-16"><span class="no">16</span><span class="ti">Triple integrals in Cartesian coordinates</span><span class="me">Anton 14.5, 12 problems</span></a></li>
+<li><a class="row" href="#lec-17"><span class="no">17</span><span class="ti">Change of variables in multiple integrals</span><span class="me">Anton 14.7, 23 problems</span></a></li>
+<li><a class="row" href="#lec-18"><span class="no">18</span><span class="ti">Triple integrals in cylindrical and spherical coordinates</span><span class="me">Anton 14.6, 15 problems</span></a></li>
+</ul>
+<h3>Vector calculus</h3>
+<ul>
+<li><a class="row" href="#lec-19"><span class="no">19</span><span class="ti">Vector fields, line integrals and conservative fields</span><span class="me">Anton 15.1–15.3, 75 problems</span></a></li>
+<li><a class="row" href="#lec-20"><span class="no">20</span><span class="ti">Green’s theorem</span><span class="me">Anton 15.4, 13 problems</span></a></li>
+<li><a class="row" href="#lec-21"><span class="no">21</span><span class="ti">Surface area, surface integrals and flux</span><span class="me">Anton 14.4, 15.5–15.6, 38 problems</span></a></li>
+<li><a class="row" href="#lec-22"><span class="no">22</span><span class="ti">Gauss’ divergence theorem</span><span class="me">Anton 15.7, 15 problems</span></a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="howto home-only"><h3>How to use these notes</h3>
+<p>Read the "in one line" first, then the explanation. Then cover the page and answer the recall questions out loud. Only then do the practice problems. Each question is shown on its own, so you can try it before you open the answer or the steps.</p>
+<h3>Before the exam — a 3-pass plan</h3>
 <p><strong>Pass 1 (understand):</strong> read each lecture's explanation and diagram. If the diagram makes sense, the formulas will follow.</p>
 <p><strong>Pass 2 (recall):</strong> close the notes and answer each lecture's recall questions from memory. Anything you cannot say out loud is what you revise next.</p>
 <p><strong>Pass 3 (do):</strong> work the practice problems listed in each lecture. The plan says these are for practice only — no guarantee they appear in exams — but they are the shapes the exam draws from.</p>
@@ -255,7 +395,7 @@
 </div>
 </section>
 <section class="solutions" id="sol-0">
-<h3>Lecture 0 — Recap (Anton 11.1–11.8)</h3>
+<h2>Lecture 0 — Practice problems (Anton 11.1–11.8)</h2>
 <p>No exercises are assigned for Lecture 0 in the plan (recap, self-study). The three worked checks below use the section formulas.</p>
 <div class="prob"><h4>Check 1 — Dot product and the angle between two vectors</h4>
 <p class="stmt">Find the angle between u = ⟨1, 2, 3⟩ and v = ⟨2, 0, 1⟩.</p>
@@ -404,7 +544,7 @@
 </div>
 </section>
 <section class="solutions" id="sol-1">
-<h3>Lecture 1 — Vector-Valued Functions (Anton 12.1)</h3>
+<h2>Lecture 1 — Practice problems (Anton 12.1)</h2>
 <div class="prob"><h4>Ex. 12.1: 1</h4>
 <p class="stmt">Find the domain of r(t) = cos t i − 3t j and the value of r(t<sub>0</sub>) for t<sub>0</sub> = π.</p>
 <div class="sol"><p><b>Step 1.</b> Both components, cos t and −3t, are defined for every real t, so the domain is (−∞, +∞).</p>
@@ -730,7 +870,7 @@
 </div>
 </section>
 <section class="solutions" id="sol-2">
-<h3>Lecture 2 — Calculus of Vector-Valued Functions; Arc Length (Anton 12.2–12.3)</h3>
+<h2>Lecture 2 — Practice problems (Anton 12.2–12.3)</h2>
 <div class="prob"><h4>Ex. 12.2: 4</h4>
 <p class="stmt">Find the limit lim<sub>t→1</sub> ⟨<span class="frac"><span class="num">3</span><span class="den">t<sup>2</sup></span></span>, (ln t)/(t<sup>2</sup> − 1), sin 2t⟩.</p>
 <div class="sol"><p><b>Step 1.</b> Limits are computed componentwise. First component: lim<sub>t→1</sub> <span class="frac"><span class="num">3</span><span class="den">t<sup>2</sup></span></span> = <span class="frac"><span class="num">3</span><span class="den">1</span></span> = 3.</p>
@@ -966,7 +1106,7 @@
 </div>
 </section>
 <section class="solutions" id="sol-3">
-<h3>Lecture 3 — Unit Tangent, Normal, Binormal Vectors; Curvature (Anton 12.4–12.5)</h3>
+<h2>Lecture 3 — Practice problems (Anton 12.4–12.5)</h2>
 <div class="prob"><h4>Ex. 12.4: 11</h4>
 <p class="stmt">Find T(t) and N(t) at the given point: x = e<sup>t</sup> cos t, y = e<sup>t</sup> sin t, z = e<sup>t</sup>; t = 0.</p>
 <p class="idea"><strong>Idea:</strong> simplify T before differentiating; the e<sup>t</sup> cancels completely.</p>
@@ -1138,7 +1278,7 @@
 </div>
 </section>
 <section class="solutions" id="sol-4">
-<h3>Lecture 4 — Functions of Two or More Variables (Anton §13.1)</h3>
+<h2>Lecture 4 — Practice problems (Anton 13.1)</h2>
 <p>Exercise Set 13.1, problems 23–28, 33–42, 51–56, 65–68. Two rules do almost all the domain work: a square root needs a non-negative argument, and a logarithm needs a strictly positive argument; a denominator must never be zero. A solid boundary line means the boundary is included in the domain, a dashed line means it is excluded.</p>
 
 <div class="prob"><h4>Ex. 13.1: 23</h4><p class="stmt">Sketch the domain of <i>f</i>(<i>x</i>, <i>y</i>) = ln(1 − <i>x</i><sup>2</sup> − <i>y</i><sup>2</sup>). Use solid lines for portions of the boundary included in the domain and dashed lines for portions not included.</p><div class="sol"><p>The logarithm is defined only for a strictly positive argument, so we need 1 − <i>x</i><sup>2</sup> − <i>y</i><sup>2</sup> &gt; 0, i.e. <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> &lt; 1. That is the set of points strictly inside the circle of radius 1 centred at the origin. The boundary circle <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 1 is not included (there ln 0 is undefined), so it is drawn dashed.</p></div><div class="dgraph" data-exprs='["x^2+y^2=1", "(0, 0)"]' data-xmin="-2" data-xmax="2" data-ymin="-2" data-ymax="2"></div>
@@ -1333,7 +1473,7 @@
 </div>
 </section>
 <section class="solutions" id="sol-5">
-<h3>Lecture 5 — Limits and Continuity (Anton §13.2)</h3>
+<h2>Lecture 5 — Practice problems (Anton 13.2)</h2>
 <p class="sol-note">Exercise Set 13.2, problems 1–28 and 33–52. Problems 29–32 (True–False) and 53–54 (writing) are not in the lecture plan and are omitted. Where a limit is evaluated by direct substitution, the reason is that the function is continuous at the point (a sum, product, quotient with non-zero denominator, or composition of continuous functions).</p>
 
 <div class="prob"><h4>Ex. 13.2: 1</h4>
@@ -1741,7 +1881,7 @@
 </div>
 </section>
 <section class="solutions" id="sol-6">
-<h3>Lecture 6 — Partial Derivatives (Anton §13.3)</h3>
+<h2>Lecture 6 — Practice problems (Anton 13.3)</h2>
 
 <div class="prob"><h4>Ex. 13.3: 11</h4>
 <p class="stmt">Let f(x, y) = √(3x + 2y). (a) Find the slope of the surface z = f(x, y) in the x-direction at the point (4, 2). (b) Find the slope of the surface z = f(x, y) in the y-direction at the point (4, 2).</p>
@@ -2062,7 +2202,7 @@
 </div>
 </section>
 <section class="solutions" id="sol-7">
-<h3>Lecture 7 — Differentiability, Local Linear Approximation (Anton §13.4)</h3>
+<h2>Lecture 7 — Practice problems (Anton 13.4)</h2>
 <p class="intro">Anton §13.4 contains only the <b>first-order</b> (local linear) approximation — the tangent-plane approximation. There is no multivariable Taylor series in this section. Two tools are used throughout: the <b>total differential</b> d<em>f</em> = <em>f<sub>x</sub></em> d<em>x</em> + <em>f<sub>y</sub></em> d<em>y</em> (+ <em>f<sub>z</sub></em> d<em>z</em>), which approximates the change Δ<em>f</em> for small steps, and the <b>local linear approximation</b> <em>L</em>(<em>x</em>, <em>y</em>) = <em>f</em>(<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>) + <em>f<sub>x</sub></em>(<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>)(<em>x</em> − <em>x</em><sub>0</sub>) + <em>f<sub>y</sub></em>(<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>)(<em>y</em> − <em>y</em><sub>0</sub>). All numerical answers below were checked with SymPy.</p>
 
 <div class="prob"><h4>Ex. 13.4: 21</h4>
@@ -2394,7 +2534,7 @@ Diagrams: Example 1</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-8">
-<h2>Lecture 8 — Solutions: Chain Rule (Anton §13.5)</h2>
+<h2>Lecture 8 — Practice problems (Anton 13.5)</h2>
 <div class="prob"><h4>Ex. 13.5: 7</h4>
 <p class="stmt">Use the chain rule to find <span class="frac"><span class="num">dw</span><span class="den">dt</span></span> if w = 5x<sup>2</sup>y<sup>3</sup>z<sup>4</sup>, x = t<sup>2</sup>, y = t<sup>3</sup>, z = t<sup>5</sup>.</p>
 <div class="sol">
@@ -2836,7 +2976,7 @@ Tangent Plane? (MathCraft8)</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-9">
-<h2>Lecture 9 — Solutions: Directional Derivatives, Gradients, Tangent Planes (Anton §13.6–13.7)</h2>
+<h2>Lecture 9 — Practice problems (Anton 13.6–13.7)</h2>
 <div class="prob"><h4>Ex. 13.6: 15</h4>
 <p class="stmt">Find the directional derivative of f(x, y, z) = xy + z<sup>2</sup> at P(−3, 0, 4) in the direction of a = i + j + k.</p>
 <div class="sol">
@@ -3227,7 +3367,7 @@ href="https://runestone.academy/ns/books/published/APEXPROTEUS/sec_multi_extreme
 </div>
 </section>
 <section class="solutions" id="sol-10">
-<h2>Lecture 10 — Solutions: Maxima and Minima (Anton §13.8)</h2>
+<h2>Lecture 10 — Practice problems (Anton 13.8)</h2>
 <div class="prob"><h4>Ex. 13.8: 1</h4>
 <p class="stmt">Determine whether each function has a relative maximum, a relative minimum, an absolute maximum, an absolute minimum, or none of these. (a) f(x, y) = (x − 2)<sup>2</sup> + (y + 1)<sup>2</sup>. (b) f(x, y) = 1 − x<sup>2</sup> − y<sup>2</sup>. (c) f(x, y) = x + 2y − 5.</p>
 <div class="sol">
@@ -3717,7 +3857,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-13">
-<h2>Lecture 13 — Solutions: Lagrange Multipliers (Anton §13.9)</h2>
+<h2>Lecture 13 — Practice problems (Anton 13.9)</h2>
 <div class="prob"><h4>Ex. 13.9: 5</h4>
 <p class="stmt">Find the maximum and minimum values of f(x, y) = xy subject to the constraint 4x<sup>2</sup> + 8y<sup>2</sup> = 16.</p>
 <div class="sol">
@@ -4009,7 +4149,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-14">
-<h3>Solutions — Exercise Sets 14.1 and 14.2 (Anton, 10th edition)</h3>
+<h2>Lecture 14 — Practice problems (Anton 14.1–14.2)</h2>
 <p>Double integrals over rectangles (14.1) and over general regions (14.2). All answers were checked with SymPy and against the book's answers appendix (odd-numbered exercises). Where the text extraction garbled a symbol, the reading adopted is noted in the solution.</p>
 
 <div class="prob"><h4>Ex. 14.1: 11</h4>
@@ -4472,7 +4612,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-15">
-<h3>Solutions — Exercise Set 14.3 (Anton, 10th edition)</h3>
+<h2>Lecture 15 — Practice problems (Anton 14.3)</h2>
 <p>Double integrals in polar coordinates. All answers were checked with SymPy and against the book's answers appendix (odd-numbered exercises). Notes on the text extraction: in Ex. 25 the extraction reads "x + y = 4" — the two superscript 2s were displaced to the end of the line, and the book's answer (<span class="frac"><span class="num">π</span><span class="den">8</span></span>) ln 5 only follows from x<sup>2</sup> + y<sup>2</sup> = 4, so that is the boundary used; in Ex. 30 the extraction garbles the outer limit as <span class="frac"><span class="num">1</span><span class="den">√2</span></span>, but the integral is over the quarter-disk, so the outer limit is 1; in Ex. 31 one transcription gives √(a<sup>2</sup> + x<sup>2</sup>) but the book text and its answer give √(a<sup>2</sup> − x<sup>2</sup>); in Ex. 33 the extraction drops the square-root sign in the integrand, which is 1/√(1 + x<sup>2</sup> + y<sup>2</sup>). Ex. 13 as printed has only two conditions (no "above z = 0"), so the solid is the whole sphere outside the cylinder.</p>
 
 <div class="prob"><h4>Ex. 14.3: 7</h4>
@@ -4760,7 +4900,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-16">
-<h3>Lecture 16 — Solutions: Ex. 14.5: 9, 10, 11, 12, 15, 16, 17, 18, 33, 34, 39, 40</h3>
+<h2>Lecture 16 — Practice problems (Anton 14.5)</h2>
 <p class="note">Statements are copied from Anton, <i>Calculus</i>, 10th edition, Exercise Set 14.5 (pp. 1046–1047). In Ex. 39–40 the limits are stacked in the book and the plain-text extraction garbles them; the statements below were checked against the printed page. Answers were verified with SymPy.</p>
 
 <div class="prob"><h4>Ex. 14.5: 9</h4>
@@ -4955,7 +5095,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-17">
-<h3>Lecture 17 — Change of Variables in Multiple Integrals (Anton §14.7)</h3>
+<h2>Lecture 17 — Practice problems (Anton 14.7)</h2>
 <p>Note on the source: the lecture plan lists this set as "Ex. 13.9" — that is a typo; the correct set is Ex. 14.7 (Anton, pp. 1069–1070). In the text extraction the superscript in Ex. 15 prints as "r2"; it is r<sup>2</sup>. Answers were checked with SymPy.</p>
 
 <div class="prob"><h4>Ex. 14.7: 15</h4>
@@ -5202,7 +5342,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-18">
-<h3>Lecture 18 — Solutions: Ex. 14.6: 9–20, 27–29</h3>
+<h2>Lecture 18 — Practice problems (Anton 14.6)</h2>
 <p class="note">Anton, <i>Calculus</i>, 10th edition, §14.6 (Triple Integrals in Cylindrical and Spherical Coordinates). All answers were checked with SymPy. Note on the book text: the text extraction drops the radical sign in the cone <i>z</i> = √(x<sup>2</sup> + y<sup>2</sup>) in Ex. 10 and Ex. 16, and in the upper limit √(1 − x<sup>2</sup> − y<sup>2</sup>) in Ex. 18; the statements below use the correct (radical) forms, which are the standard Anton problems.</p>
 
 <div class="prob"><h4>Ex. 14.6: 9</h4>
@@ -5422,7 +5562,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-19">
-<h2>Lecture 19 — Vector Fields, Line Integrals, Conservative Fields (§15.1–15.3)</h2>
+<h2>Lecture 19 — Practice problems (Anton 15.1–15.3)</h2>
 
 <h3>Exercise Set 15.1</h3>
 <div class="prob"><h4>Ex. 15.1: 15(a)</h4><p class="stmt">Confirm that φ(x, y) = tan<sup>−1</sup>(xy) is a potential function for F(x, y) = y/(1 + x<sup>2</sup>y<sup>2</sup>) i + x/(1 + x<sup>2</sup>y<sup>2</sup>) j on some region, and state the region.</p><div class="sol"><p><span class="frac"><span class="num">∂φ</span><span class="den">∂x</span></span> = y/(1 + (xy)<sup>2</sup>) and <span class="frac"><span class="num">∂φ</span><span class="den">∂y</span></span> = x/(1 + (xy)<sup>2</sup>) by the chain rule, since <span class="frac"><span class="num">d</span><span class="den">du</span></span> tan<sup>−1</sup>u = 1/(1 + u<sup>2</sup>). Hence ∇φ = y/(1 + x<sup>2</sup>y<sup>2</sup>) i + x/(1 + x<sup>2</sup>y<sup>2</sup>) j = F.</p></div><div class="dgraph" data-exprs='["arctan(x*y)=0.5","arctan(x*y)=1"]' data-xmin="-3" data-xmax="3" data-ymin="-3" data-ymax="3"></div><p class="ans">Answer: Confirmed; φ is defined for all (x, y), so the region is the whole xy-plane.</p></div>
@@ -5562,7 +5702,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-20">
-<h2>Lecture 20 — Green's Theorem (§15.4)</h2>
+<h2>Lecture 20 — Practice problems (Anton 15.4)</h2>
 <p>Green's Theorem (for C counterclockwise): ∮<sub>C</sub> P dx + Q dy = ∬<sub>R</sub> (<span class="frac"><span class="num">∂Q</span><span class="den">∂x</span></span> − <span class="frac"><span class="num">∂P</span><span class="den">∂y</span></span>) dA.</p>
 
 <h3>Exercise Set 15.4</h3>
@@ -5638,7 +5778,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-21">
-<h2>Lecture 21 — Surface Area, Surface Integrals, Flux (§14.4, §15.5–15.6)</h2>
+<h2>Lecture 21 — Practice problems (Anton 14.4, 15.5–15.6)</h2>
 
 <h3>Exercise Set 14.4</h3>
 <div class="prob"><h4>Ex. 14.4: 1</h4><p class="stmt">Express the area of the portion of the cylinder y<sup>2</sup> + z<sup>2</sup> = 9 that is above the rectangle R = {(x, y) : 0 ≤ x ≤ 2, −3 ≤ y ≤ 3} as an iterated double integral, and then find the surface area.</p><div class="sol"><p>Take the upper half z = √(9 − y<sup>2</sup>). Then z<sub>x</sub> = 0, z<sub>y</sub> = −y/√(9 − y<sup>2</sup>), so √(1 + z<sub>x</sub><sup>2</sup> + z<sub>y</sub><sup>2</sup>) = 3/√(9 − y<sup>2</sup>). Area = ∫<sub>−3</sub><sup>3</sup>∫<sub>0</sub><sup>2</sup> 3/√(9 − y<sup>2</sup>) dx dy = 6[sin<sup>−1</sup>(<span class="frac"><span class="num">y</span><span class="den">3</span></span>)]<sub>−3</sub><sup>3</sup> = 6π.</p></div><div class="dgraph" data-exprs='["x=0{-3<=y<=3}","x=2{-3<=y<=3}","y=-3{0<=x<=2}","y=3{0<=x<=2}"]' data-xmin="-0.5" data-xmax="2.5" data-ymin="-3.5" data-ymax="3.5"></div><div class="dgraph3d" data-exprs='["y^2+z^2=9"]'></div><p class="ans">Answer: 6π.</p></div>
@@ -5741,7 +5881,7 @@ Academy</a></p>
 </div>
 </section>
 <section class="solutions" id="sol-22">
-<h2>Lecture 22 — Gauss' Divergence Theorem (§15.7)</h2>
+<h2>Lecture 22 — Practice problems (Anton 15.7)</h2>
 <p>Divergence Theorem: ∬<sub>σ</sub> F · n dS = ∭<sub>G</sub> div F dV, with σ the outward-oriented surface of the solid G.</p>
 
 <h3>Exercise Set 15.7</h3>
@@ -5762,7 +5902,8 @@ Academy</a></p>
 <div class="prob"><h4>Ex. 15.7: 19</h4><p class="stmt">Use the Divergence Theorem to find the flux of F across σ with outward orientation, for F(x, y, z) = x<sup>3</sup> i + x<sup>2</sup>y j + xy k, where σ is the surface of the solid bounded by z = 4 − x<sup>2</sup>, y + z = 5, z = 0, and y = 0.</p><p class="idea"><strong>Idea:</strong> one triple integral replaces several separate surface integrals.</p>
 <div class="sol"><p>div F = 3x<sup>2</sup> + x<sup>2</sup> + x = 4x<sup>2</sup> + x. The solid is −2 ≤ x ≤ 2, 0 ≤ z ≤ 4 − x<sup>2</sup>, 0 ≤ y ≤ 5 − z. Flux = ∫<sub>−2</sub><sup>2</sup>∫<sub>0</sub><sup>4−x²</sup>∫<sub>0</sub><sup>5−z</sup> (4x<sup>2</sup> + x) dy dz dx. The x-term is odd and integrates to 0. The remaining part is ∫<sub>−2</sub><sup>2</sup> 4x<sup>2</sup>(4 − x<sup>2</sup>)(3 + x<sup>2</sup>/2) dx = <span class="frac"><span class="num">4608</span><span class="den">35</span></span>.</p></div><div class="dgraph" data-exprs='["y=0{-2<=x<=2}","x=-2{0<=y<=5}","x=2{0<=y<=5}","y=1+x^2{-2<=x<=2}"]' data-xmin="-2.5" data-xmax="2.5" data-ymin="-0.5" data-ymax="5.5"></div><div class="dgraph3d" data-exprs='["z=4-x^2", "y+z=5", "z=0"]'></div><p class="ans">Answer: <span class="frac"><span class="num">4608</span><span class="den">35</span></span> ≈ 131.66.</p></div>
 </section>
-<section id="slides">
+<nav class="pager lecture-only js-only" id="pager" aria-label="Previous and next lecture"></nav>
+<section id="slides" class="home-only">
 <h2>Study slides (PDF)</h2>
 <p>Three PDF decks to download or print, one problem per slide. The first two follow the handwritten class notes; the third is extra practice.</p>
 <div class="decks">
@@ -5783,7 +5924,7 @@ Academy</a></p>
 <p class="get"><a href="slides/3-multiple-and-vector-integrals.pdf" target="_blank" rel="noopener">Open</a> <a href="slides/3-multiple-and-vector-integrals.pdf" download>Download</a></p></div>
 </div>
 </section>
-<section id="resources">
+<section id="resources" class="home-only">
 <h2>Visual companions — explore further</h2>
 <p>These are free tools and books to play with alongside the notes — rotate a surface, watch a vector field flow, or read the same topic explained with pictures. All of them open in a new tab.</p>
 <h3>Interactive 3D graphing &amp; vector fields</h3>
@@ -5805,18 +5946,285 @@ Academy</a></p>
 </section>
 
 
-<div class="howto"><h3>Coverage summary</h3>
+<div class="howto home-only"><h3>Coverage summary</h3>
 <p><strong>Notes:</strong> all 23 lectures covered — Lecture 0 (recap, not in the syllabus), Lectures 1–10, Lectures 11–12 (problem-solving sessions, no new topic), Lecture 13, Lectures 14–18, Lectures 19–22. Nothing is missing.</p>
 <p><strong>Figures:</strong> 49 real textbook figures, none drawn by hand — 46 from Anton 10th edition (the book you shared), 2 from OpenStax Calculus Volume 3, 1 from Gilbert Strang's Calculus (MIT OCW). Each figure carries its printed caption and its source book and page number. Lectures 11–12 have no figure because they introduce no new section.</p>
-<p><strong>Solutions:</strong> 558 problems solved step by step — every problem listed in the lecture plan — and every single one has its own Desmos graph: the curve, the shaded region, the tangent line, the level curves, or the path the integral runs along, drawn from that problem's own numbers. Graphs load as you scroll to them (they need an internet connection for Desmos) and you can drag, zoom and change the expressions inside each one. On top of that, 302 genuinely 3D problems have a second, rotatable Desmos 3D graph — the actual surface, helix, solid or vector field, not a flat shadow of it. Tap "View in 3D" on a problem to load it. Every one of the 558 is solved, including Ex. 14.2-12, whose figure was lost in the book's text extraction — the official solutions manual gives the region (the unit disk), and both integration orders are now worked out. Checking every solution against the official Anton solutions manual caught more errors in the earlier course guide, now corrected here: Ex. 13.2 #3 is −8 (not −2), #17 is 8/3 (not 8/9), #26 is 0 by squeeze (not "does not exist"), Ex. 13.3 #82 and #106, Ex. 14.1-11 (the integrand is xy·e^(xy²)), Ex. 14.1-36 averages 24 (not 45/2), Ex. 14.2-3 is 9 (not 63/2), Ex. 14.2-4 is 13/80, Ex. 14.5-16 is 4/15, and Making Connections 2(d) is homogeneous of degree −4 (not "not homogeneous"). Flags from the guide are kept in the notes where they belong: Lecture 17's exercise set is listed as Ex 13.9 on the plan but is really Ex 14.7; Lecture 7 has no multivariable Taylor series in §13.4 (only the first-order linear approximation); Lecture 8's "Euler's equation" is Euler's homogeneous-function theorem (Making Connections, p. 999); Lecture 15 lists Ex 14.3: 32–34 twice; Ex 13.2 #6 is a cube root; the polar Jacobian in Ex 14.7-15 is r, not r²; Ex 15.7-17 is the cone z = √(x²+y²), not the paraboloid.</p>
+<p><strong>Solutions:</strong> 558 problems solved step by step — every problem listed in the lecture plan — and every single one has its own Desmos graph: the curve, the shaded region, the tangent line, the level curves, or the path the integral runs along, drawn from that problem's own numbers. Graphs load when you open a problem's steps (they need an internet connection for Desmos) and you can drag, zoom and change the expressions inside each one. On top of that, 302 genuinely 3D problems have a second, rotatable Desmos 3D graph — the actual surface, helix, solid or vector field, not a flat shadow of it. Tap "View in 3D" on a problem to load it. Every one of the 558 is solved, including Ex. 14.2-12, whose figure was lost in the book's text extraction — the official solutions manual gives the region (the unit disk), and both integration orders are now worked out. Checking every solution against the official Anton solutions manual caught more errors in the earlier course guide, now corrected here: Ex. 13.2 #3 is −8 (not −2), #17 is 8/3 (not 8/9), #26 is 0 by squeeze (not "does not exist"), Ex. 13.3 #82 and #106, Ex. 14.1-11 (the integrand is xy·e^(xy²)), Ex. 14.1-36 averages 24 (not 45/2), Ex. 14.2-3 is 9 (not 63/2), Ex. 14.2-4 is 13/80, Ex. 14.5-16 is 4/15, and Making Connections 2(d) is homogeneous of degree −4 (not "not homogeneous"). Flags from the guide are kept in the notes where they belong: Lecture 17's exercise set is listed as Ex 13.9 on the plan but is really Ex 14.7; Lecture 7 has no multivariable Taylor series in §13.4 (only the first-order linear approximation); Lecture 8's "Euler's equation" is Euler's homogeneous-function theorem (Making Connections, p. 999); Lecture 15 lists Ex 14.3: 32–34 twice; Ex 13.2 #6 is a cube root; the polar Jacobian in Ex 14.7-15 is r, not r²; Ex 15.7-17 is the cone z = √(x²+y²), not the paraboloid.</p>
 <p>One honest limit of the graphs: a solid is shown by its bounding surfaces (Desmos cannot shade a solid), a vector field by 2–3 sample vectors at the stated points, and a few graphs with a general parameter (radius a, and so on) are drawn with a representative value like a = 1 or a = 2.</p>
 </div>
-<footer>Compiled 2026-11-22 from Anton 10th edition and the ACCE MAT 2101 Lecture Plan, 2026. Figures are reproduced from the textbooks for study use. Worked answers were verified with SymPy, against the book's answers appendix, and against the official Anton solutions manual; video links are exact URLs from search results — where only an embed or summary page was returned, that is stated instead of a guessed link.</footer>
+<footer class="home-only">Compiled 2026-11-22 from Anton 10th edition and the ACCE MAT 2101 Lecture Plan, 2026. Figures are reproduced from the textbooks for study use. Worked answers were verified with SymPy, against the book's answers appendix, and against the official Anton solutions manual; video links are exact URLs from search results — where only an embed or summary page was returned, that is stated instead of a guessed link.</footer>
 </div>
+<script>
+/* Views, practice cards and problem search. */
+(function () {
+  var root = document.documentElement;
+  var route = document.getElementById('route');
+  var bar = document.getElementById('bar');
+  var picker = document.getElementById('bar-lec');
+  var searchBtn = document.getElementById('bar-search');
+  var pager = document.getElementById('pager');
+  var input = document.getElementById('finder-q');
+  var results = document.getElementById('finder-results');
+  var siteTitle = document.title;
+  function all(sel, from) { return Array.prototype.slice.call((from || document).querySelectorAll(sel)); }
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  /* ---- Lectures, read from the contents page ---- */
+  var lectures = all('#contents .row').map(function (a) {
+    return { id: a.getAttribute('href').replace('#lec-', ''), no: a.querySelector('.no').textContent, title: a.querySelector('.ti').textContent, row: a };
+  });
+  lectures.forEach(function (l) {
+    var o = make('option', '', l.no + '. ' + l.title);
+    o.value = l.id;
+    picker.appendChild(o);
+  });
+
+  /* ---- Problems: give each card an id, and an entry in the search list ---- */
+  var probs = [];
+  /* Plain text of a question, keeping fractions as a/b and powers as x^2. */
+  function plain(el) {
+    var c = el.cloneNode(true);
+    all('.frac', c).forEach(function (f) { f.textContent = f.querySelector('.num').textContent.trim() + '/' + f.querySelector('.den').textContent.trim(); });
+    all('sup', c).forEach(function (p) { p.textContent = '^' + p.textContent; });
+    return c.textContent.trim().replace(/\s+/g, ' ');
+  }
+  function norm(s) { return s.toLowerCase().replace(/making connections/g, 'mc').replace(/[^a-z0-9]/g, ''); }
+  all('section.solutions').forEach(function (sec) {
+    var lec = sec.id.replace('sol-', '');
+    all('.prob', sec).forEach(function (prob, i) {
+      var label = prob.querySelector('h4').textContent.trim();
+      var snippet = plain(prob.querySelector('.stmt'));
+      if (snippet.length > 90) snippet = snippet.slice(0, 90) + '…';
+      prob.id = 'prob-' + lec + '-' + i;
+      probs.push({ label: label, lec: lec, snippet: snippet, key: norm(label), el: prob });
+    });
+  });
+
+  /* ---- Practice cards: the question shows; hint, answer and steps open on request ---- */
+  function setOpen(btn, open) {
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = (open ? 'Hide ' : 'Show ') + btn.dataset.what;
+  }
+  function addToggle(row, what, panel, id) {
+    var b = make('button', 't-' + what);
+    b.type = 'button';
+    b.dataset.what = what;
+    panel.id = id;
+    b.setAttribute('aria-controls', id);
+    row.appendChild(b);
+    return b;
+  }
+  function prepare(lec) {
+    var sec = document.getElementById('sol-' + lec);
+    if (!sec || sec.dataset.ready) return;
+    sec.dataset.ready = '1';
+    var cards = all('.prob', sec);
+    cards.forEach(function (p) {
+      var idea = p.querySelector('.idea'), ans = p.querySelector('.ans');
+      var row = make('div', 'tries'), steps = make('div', 'steps'), graphs = make('div', 'graphs');
+      steps.appendChild(p.querySelector('.sol'));
+      all('.dgraph, .dgraph3d', p).forEach(function (g) { graphs.appendChild(g); });
+      steps.appendChild(graphs);
+      if (graphs.children.length > 1) steps.classList.add('two');
+      var toggles = [];
+      p.appendChild(row);
+      if (idea) { toggles.push(addToggle(row, 'hint', idea, p.id + '-hint')); p.appendChild(idea); }
+      toggles.push(addToggle(row, 'answer', ans, p.id + '-answer'));
+      p.appendChild(ans);
+      toggles.push(addToggle(row, 'steps', steps, p.id + '-steps'));
+      p.appendChild(steps);
+      toggles.forEach(function (b) { setOpen(b, false); });
+      p.classList.add('ready');
+    });
+    var head = make('div', 'prac-head');
+    head.appendChild(make('p', '', 'Try each problem on paper first, then open the answer or the steps.'));
+    var everything = make('button', '', 'Show all solutions');
+    everything.type = 'button';
+    everything.setAttribute('aria-pressed', 'false');
+    everything.addEventListener('click', function () {
+      var open = everything.getAttribute('aria-pressed') !== 'true';
+      everything.setAttribute('aria-pressed', open ? 'true' : 'false');
+      everything.textContent = open ? 'Hide all solutions' : 'Show all solutions';
+      all('.tries button', sec).forEach(function (b) { setOpen(b, open); });
+    });
+    head.appendChild(everything);
+    var first = sec.querySelector('h2');
+    first.parentNode.insertBefore(head, first.nextSibling);
+    var notes = document.querySelector('#lec-' + lec + ' > h2');
+    var jump = make('p', 'prac-link'), link = make('a', '', 'Go to the ' + cards.length + ' practice problems');
+    link.href = '#sol-' + lec;
+    jump.appendChild(link);
+    notes.parentNode.insertBefore(jump, notes.nextSibling);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.tries button');
+    if (b) setOpen(b, b.getAttribute('aria-expanded') !== 'true');
+  });
+
+  /* ---- Views ---- */
+  var current;
+  function lectureOf(hash) {
+    var m = /^#(?:lec|sol|prob)-(11-12|\d+)/.exec(hash);
+    return m && document.getElementById('lec-' + m[1]) ? m[1] : null;
+  }
+  function pagerLink(word, l) {
+    var a = make('a');
+    a.href = '#lec-' + l.id;
+    a.appendChild(make('span', '', word));
+    a.appendChild(document.createTextNode(l.no + '. ' + l.title));
+    pager.appendChild(a);
+  }
+  function show(lec) {
+    if (lec === current) return false;
+    var before = current;
+    current = lec;
+    closeSearch();
+    root.classList.toggle('lecture', !!lec);
+    route.textContent = lec ? '#lec-' + lec + ', #sol-' + lec + ' { display: block; }' : '';
+    if (!lec) {
+      document.title = siteTitle;
+      lectures.forEach(function (l) { l.row.classList.toggle('here', l.id === before); });
+      return true;
+    }
+    prepare(lec);
+    picker.value = lec;
+    pager.textContent = '';
+    lectures.forEach(function (l, i) {
+      if (l.id !== lec) return;
+      document.title = l.no + '. ' + l.title + ' — ' + siteTitle;
+      if (i > 0) pagerLink('Previous lecture', lectures[i - 1]);
+      if (i < lectures.length - 1) pagerLink('Next lecture', lectures[i + 1]);
+    });
+    return true;
+  }
+  function scrollToHash(hash, smooth) {
+    var el = null;
+    if (/^#./.test(hash)) { try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) {} }
+    if (el && el.id === 'contents') {
+      var here = el.querySelector('.row.here');
+      if (here) { here.scrollIntoView({ block: 'center' }); return here; }
+    }
+    if (!el || /^lec-/.test(el.id)) { window.scrollTo(0, 0); return el; }
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'start', behavior: smooth && !calm ? 'smooth' : 'auto' });
+    return el;
+  }
+  function remember() { try { history.replaceState({ y: window.pageYOffset }, ''); } catch (e) {} }
+  function go(hash) {
+    remember();
+    if (hash !== location.hash) { try { history.pushState(null, '', hash); } catch (e) { location.hash = hash; } }
+    var changed = show(lectureOf(hash));
+    var el = scrollToHash(hash, !changed);
+    if (changed && el) {
+      var f = /^(lec|sol)-/.test(el.id) ? el.querySelector('h2') : el;
+      if (f && f.focus) { if (!f.matches('a')) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+    }
+    return el;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    go(a.getAttribute('href'));
+  });
+  picker.addEventListener('change', function () { go('#lec-' + picker.value); });
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function restore(state) {
+    show(lectureOf(location.hash));
+    if (state && typeof state.y === 'number') window.scrollTo(0, state.y);
+    else scrollToHash(location.hash, false);
+  }
+  window.addEventListener('popstate', function (e) { restore(e.state); });
+  var timer, touched = false;
+  window.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(remember, 250); }, { passive: true });
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+    window.addEventListener(t, function () { touched = true; }, { passive: true, once: true });
+  });
+  var firstState = history.state;
+  restore(firstState);
+  /* Fonts and pictures move things while loading; land on the right spot once they are in. */
+  window.addEventListener('load', function () { if (!touched) restore(firstState); });
+
+  /* ---- Search by problem number (14.2-3, 13.5 10, MC 2) ---- */
+  var active = -1;
+  function closeSearch() {
+    results.hidden = true;
+    bar.classList.remove('searching');
+    searchBtn.setAttribute('aria-expanded', 'false');
+  }
+  searchBtn.addEventListener('click', function () {
+    if (bar.classList.contains('searching')) { closeSearch(); return; }
+    bar.classList.add('searching');
+    searchBtn.setAttribute('aria-expanded', 'true');
+    input.focus();
+    input.select();
+  });
+  function jump(p) {
+    closeSearch();
+    input.blur();
+    input.value = '';
+    go('#' + p.el.id);
+    p.el.classList.add('flash');
+    setTimeout(function () { p.el.classList.remove('flash'); }, 2600);
+  }
+  function render(matches, total) {
+    results.innerHTML = '';
+    active = -1;
+    if (!matches.length) {
+      results.appendChild(make('div', 'finder-none', 'No problem matches that. Try a number such as 14.2-3 or 13.5 10.'));
+    }
+    matches.forEach(function (p) {
+      var b = make('button');
+      b.type = 'button';
+      b.setAttribute('role', 'option');
+      b.appendChild(make('b', '', p.label + ', Lecture ' + p.lec));
+      b.appendChild(make('span', '', p.snippet));
+      b.addEventListener('click', function () { jump(p); });
+      results.appendChild(b);
+    });
+    if (total > matches.length) {
+      results.appendChild(make('div', 'finder-more', (total - matches.length) + ' more. Keep typing to narrow it down.'));
+    }
+    results.hidden = false;
+  }
+  function find() {
+    var q = norm(input.value);
+    if (q.length < 2) { results.hidden = true; return []; }
+    var scored = [];
+    probs.forEach(function (p) {
+      var at = p.key.indexOf(q);
+      if (at !== -1) scored.push({ p: p, score: at, extra: p.key.length });
+    });
+    scored.sort(function (a, b) { return a.score - b.score || a.extra - b.extra || (a.p.label < b.p.label ? -1 : 1); });
+    render(scored.slice(0, 8).map(function (s) { return s.p; }), scored.length);
+    return scored;
+  }
+  input.addEventListener('input', find);
+  input.addEventListener('focus', find);
+  input.addEventListener('keydown', function (e) {
+    var items = all('button', results);
+    if (e.key === 'Escape') { closeSearch(); input.blur(); return; }
+    if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); active = Math.min(active + 1, items.length - 1); }
+    else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); active = Math.max(active - 1, 0); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (items[active]) { items[active].click(); return; }
+      var found = find();
+      if (found.length) jump(found[0].p);
+      return;
+    } else { return; }
+    items.forEach(function (b, i) { b.classList.toggle('active', i === active); });
+    if (items[active]) items[active].scrollIntoView({ block: 'nearest' });
+  });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) closeSearch(); });
+})();
+</script>
 <script src="https://www.desmos.com/api/v1.12/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
 <script>
 (function () {
-  var NOTE = 'Graph — scroll here to load it (needs internet for Desmos).';
+  var NOTE = 'Graph (needs internet for Desmos).';
   /* The notes write graphs in plain text (sqrt(x), {0<=t<=1}); Desmos needs LaTeX
      and the t-range passed separately. No regex look-behind, so older phones work too. */
   function toLatex(src) {
@@ -5938,127 +6346,6 @@ Academy</a></p>
   } else { observe(); }
 })();
 </script>
-<script>
-/* Solution finder: type a problem number (e.g. 14.2-3, 13.5 10, MC 2) to jump
-   straight to its worked solution; or pick a lecture to jump to its solutions. */
-(function () {
-  var box = document.getElementById('finder');
-  if (!box) return;
-  var input = document.getElementById('finder-q');
-  var results = document.getElementById('finder-results');
-  var lecSel = document.getElementById('finder-lec');
-  var probs = [];
-  var active = -1;
 
-  function norm(s) {
-    return s.toLowerCase().replace(/making connections/g, 'mc').replace(/[^a-z0-9]/g, '');
-  }
-  function lecName(sec) {
-    var n = sec.id.replace('sol-', '');
-    return n === '11-12' ? 'Lectures 11–12 — solutions' : 'Lecture ' + n + ' — solutions';
-  }
-
-  Array.prototype.slice.call(document.querySelectorAll('section.solutions')).forEach(function (sec) {
-    var opt = document.createElement('option');
-    opt.value = sec.id;
-    opt.textContent = lecName(sec);
-    lecSel.appendChild(opt);
-    var lec = sec.id.replace('sol-', '');
-    Array.prototype.slice.call(sec.querySelectorAll('.prob')).forEach(function (prob, i) {
-      var h4 = prob.querySelector('h4');
-      var label = h4 ? h4.textContent.trim() : 'Problem';
-      var stmt = prob.querySelector('.stmt');
-      var snippet = stmt ? stmt.textContent.trim().replace(/\s+/g, ' ') : '';
-      if (snippet.length > 90) snippet = snippet.slice(0, 90) + '…';
-      prob.id = 'prob-' + lec + '-' + i;
-      probs.push({ label: label, lec: lec, snippet: snippet, key: norm(label), el: prob });
-    });
-  });
-  var allOpt = document.createElement('option');
-  allOpt.value = '';
-  allOpt.textContent = 'Jump to a lecture…';
-  lecSel.insertBefore(allOpt, lecSel.firstChild);
-  lecSel.value = '';
-
-  function jump(p) {
-    if (!p) return;
-    p.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    p.el.classList.add('flash');
-    setTimeout(function () { p.el.classList.remove('flash'); }, 2600);
-    results.hidden = true;
-    input.blur();
-  }
-  function render(matches, total) {
-    results.innerHTML = '';
-    active = -1;
-    if (!matches.length) {
-      results.innerHTML = '<div class="finder-none">No solution matches that — try e.g. 14.2-3 or 13.5 10.</div>';
-    } else {
-      matches.forEach(function (p) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('role', 'option');
-        b.innerHTML = '<b></b><span></span>';
-        b.querySelector('b').textContent = p.label + '  ·  Lecture ' + p.lec;
-        b.querySelector('span').textContent = p.snippet;
-        b.addEventListener('click', function () { jump(p); });
-        results.appendChild(b);
-      });
-      if (total > matches.length) {
-        var more = document.createElement('div');
-        more.className = 'finder-more';
-        more.textContent = '…and ' + (total - matches.length) + ' more — keep typing to narrow it down.';
-        results.appendChild(more);
-      }
-    }
-    results.hidden = false;
-  }
-  input.addEventListener('input', function () {
-    var q = norm(input.value);
-    if (q.length < 2) { results.hidden = true; return; }
-    var scored = [];
-    probs.forEach(function (p) {
-      var at = p.key.indexOf(q);
-      if (at !== -1) scored.push({ p: p, score: at });
-    });
-    scored.sort(function (a, b) { return a.score - b.score || (a.p.label < b.p.label ? -1 : 1); });
-    render(scored.slice(0, 8).map(function (s) { return s.p; }), scored.length);
-  });
-  input.addEventListener('keydown', function (e) {
-    var items = results.querySelectorAll('button');
-    if (e.key === 'Escape') { results.hidden = true; input.blur(); return; }
-    if (e.key === 'ArrowDown' && items.length) {
-      e.preventDefault();
-      active = Math.min(active + 1, items.length - 1);
-    } else if (e.key === 'ArrowUp' && items.length) {
-      e.preventDefault();
-      active = Math.max(active - 1, 0);
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      if (active >= 0 && items[active]) { items[active].click(); return; }
-      var q = norm(input.value);
-      if (q.length >= 2) {
-        for (var i = 0; i < probs.length; i++) {
-          if (probs[i].key.indexOf(q) !== -1) { jump(probs[i]); return; }
-        }
-      }
-      return;
-    } else { return; }
-    items.forEach(function (b, i) { b.classList.toggle('active', i === active); });
-    if (items[active]) items[active].scrollIntoView({ block: 'nearest' });
-  });
-  input.addEventListener('focus', function () {
-    if (input.value.trim().length >= 2) input.dispatchEvent(new Event('input'));
-  });
-  document.addEventListener('click', function (e) {
-    if (!box.contains(e.target)) results.hidden = true;
-  });
-  lecSel.addEventListener('change', function () {
-    var sec = document.getElementById(lecSel.value);
-    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    lecSel.value = '';
-  });
-})();
-</script>
 </body>
 </html>

@@ -18,13 +18,19 @@ Anton's *Calculus*, 10th edition, and the course lecture plan (Lectures 0–22).
   of the matching lecture's solutions, plus short "Idea" hints on key problems.
 - **A Desmos graph in every solution** — 558 live 2D graphs, plus 300 rotatable
   Desmos 3D graphs for the problems that live in space (surfaces, helices,
-  solids, flux, divergence). 2D graphs load as you scroll; 3D graphs load when
-  you tap "View in 3D".
+  solids, flux, divergence). 2D graphs load when you open the steps; 3D graphs
+  load when you tap "View in 3D".
 - **Visual companions** — links to CalcPlot3D, GeoGebra 3D, Desmos 3D, Falstad's
   3D vector-field simulation, NablaVis, and interactive calculus books.
 - **Study slides** — three PDF decks in `slides/`, linked from the menu.
 
 ## How to use it
+
+The page opens on the contents. Each lecture opens on its own, with its notes
+first and its practice problems after them. A problem shows only the question
+until you open the hint, the answer or the steps. Links such as
+`index.html#lec-10` (a lecture) and `#sol-10` (its problems) open that lecture.
+Printing gives the open lecture with every solution shown.
 
 Open `index.html` in a browser — the page is one file, with the
 slide PDFs beside it in `slides/`. The textbook figures are embedded in it; the Desmos graphs need an internet
